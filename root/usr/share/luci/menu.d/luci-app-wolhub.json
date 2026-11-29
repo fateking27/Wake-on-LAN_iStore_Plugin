@@ -1,0 +1,13 @@
+{
+	"admin/services/wolhub": {
+		"title": "WOL 设备管家",
+		"order": 60,
+		"action": {
+			"type": "view",
+			"path": "wolhub/overview-r4"
+		},
+		"depends": {
+			"acl": [ "luci-app-wolhub" ]
+		}
+	}
+}

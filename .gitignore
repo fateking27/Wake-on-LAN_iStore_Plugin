@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.tmp/
+build/
+__pycache__/
+*.pyc
+uc.out
+dist

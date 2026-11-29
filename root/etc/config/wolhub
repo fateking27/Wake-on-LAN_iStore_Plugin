@@ -1,0 +1,44 @@
+# WOL Hub configuration
+# Managed by LuCI (Services -> WOL Hub). Manual edits are supported.
+
+config globals 'globals'
+	option refresh_interval '10'
+	option default_port '9'
+	option default_broadcast ''
+	option default_interface ''
+
+# Device sections are created from the web UI, for example:
+#
+# config device 'cfg012345'
+#	option name 'Studio PC'
+#	option mac 'AA:BB:CC:DD:EE:FF'
+#	option ip '192.168.1.100'
+#	option broadcast '192.168.1.255'
+#	option port '9'
+#	option interface 'br-lan'
+#	option detect 'auto'
+#	option tcp_port '3389'
+#	option icon 'desktop'
+#	option notes 'Windows 11'
+#	option shutdown '1'
+#	option ssh_auth 'key'
+#	option ssh_user 'root'
+#	option ssh_port '22'
+#	option ssh_key '/root/.ssh/id_ed25519'
+#	option ssh_password ''
+#	option shutdown_cmd 'systemctl poweroff'
+#	option last_wake '0'
+#	option wake_count '0'
+#
+# Schedule sections are created from the web UI, for example:
+#
+# config schedule 'cfg678901'
+#	option device 'cfg012345'
+#	option name 'Workday boot'
+#	option action 'wake'
+#	option type 'weekly'
+#	option time '07:30'
+#	option days '1,2,3,4,5'
+#	option date ''
+#	option enabled '1'
+#	option last_run '0'

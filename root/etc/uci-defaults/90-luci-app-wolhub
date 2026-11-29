@@ -1,0 +1,24 @@
+#!/bin/sh
+# First-install defaults for WOL Hub.
+
+[ -f /etc/config/wolhub ] || touch /etc/config/wolhub
+
+if ! uci -q get wolhub.globals >/dev/null 2>&1; then
+	uci set wolhub.globals=globals
+	uci set wolhub.globals.refresh_interval='10'
+	uci set wolhub.globals.default_port='9'
+	uci set wolhub.globals.default_broadcast=''
+	uci set wolhub.globals.default_interface=''
+	uci commit wolhub
+fi
+
+# Keep the historical 0644 mode when no secret is stored; the backend
+# tightens the file to 0600 when a target SSH password is actually saved.
+if ! grep -q 'option ssh_password' /etc/config/wolhub 2>/dev/null; then
+	chmod 644 /etc/config/wolhub 2>/dev/null
+fi
+
+/etc/init.d/wolhub enable
+/etc/init.d/wolhub restart
+
+exit 0

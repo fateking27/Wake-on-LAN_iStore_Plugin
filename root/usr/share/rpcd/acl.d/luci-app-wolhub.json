@@ -1,0 +1,31 @@
+{
+	"luci-app-wolhub": {
+		"description": "Grant access to the WOL Hub RPC API",
+		"read": {
+			"ubus": {
+				"luci.wolhub": [
+					"overview",
+					"refresh"
+				]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.wolhub": [
+					"device_add",
+					"device_update",
+					"device_delete",
+					"wake",
+					"shutdown",
+					"schedule_add",
+					"schedule_update",
+					"schedule_delete",
+					"schedule_toggle",
+					"settings_set",
+					"service_restart",
+					"activity_clear"
+				]
+			}
+		}
+	}
+}
