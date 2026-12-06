@@ -1,11 +1,15 @@
+<div align="center">
+
 # WOL 设备管家 · iStoreOS / OpenWrt 插件
 
 一个面向 iStoreOS / OpenWrt 的局域网 Wake-on-LAN 图形化管理插件。用卡片方式管理电脑、NAS、电视、服务器等设备，实时显示在线状态，一键发送魔术包，并支持每天 / 每周 / 一次性的定时唤醒或远程关机。
-
+   
 [![GitHub](https://img.shields.io/badge/-GitHub-181717?logo=github)](https://github.com/fateking27/Wake-on-LAN_iStore_Plugin)
 ![GitHub License](https://img.shields.io/github/license/fateking27/Wake-on-LAN_iStore_Plugin)
 ![GitHub all releases](https://img.shields.io/github/downloads/fateking27/Wake-on-LAN_iStore_Plugin/total?color=blue&label=github%20downloads)
 [![GitHub releases](https://img.shields.io/github/v/release/fateking27/Wake-on-LAN_iStore_Plugin?color=blue&label=download&sort=semver)](https://github.com/fateking27/Wake-on-LAN_iStore_Plugin/releases/latest)
+
+</div>
 
 ![WOL 设备管家预览](preview/screenshot.png)
 
