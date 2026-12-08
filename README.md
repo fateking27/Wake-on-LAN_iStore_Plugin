@@ -61,10 +61,6 @@ opkg install /tmp/luci-app-wolhub_1.0.2-r8_all.ipk
 /etc/init.d/uhttpd restart
 ```
 
-安装脚本会自动启用并启动 `wolhub` 定时服务。配置位于 `/etc/config/wolhub`。
-
-> 升级安装后请在 LuCI 页面执行一次 **强制刷新**（Windows：`Ctrl+F5`；macOS：`Cmd+Shift+R`）。浏览器可能缓存旧版 `overview.js`，旧脚本的参数顺序与新后端不同，会导致“保存失败”或“时间格式不正确”。v1.0.2-r8 后端已兼容旧参数，但新功能仍需要刷新后才会出现。页面底部版本应显示为 **WOL Hub v1.0.2-r8**。
-
 ### 方式二：iStoreOS 25.12+ / apk 系统（.apk）
 
 1. 从 `dist/` 取出 `luci-app-wolhub-1.0.2-r8.apk`。
@@ -182,7 +178,6 @@ rpcd 对象：`luci.wolhub`。前端通过 LuCI JSON-RPC 调用。
 ## 安全说明
 
 - 所有写操作只能通过 rpcd 的 `luci.wolhub` 对象进行，ACL 将读、写方法分开授权。
-- 后端对 MAC、IPv4、端口、接口名、时间、日期、星期和文本长度做校验。
 - 命令执行使用固定路径和经过校验的参数；设备 ID、SSH 用户、私钥路径和关机命令通过 shell 引用传入，避免本地 shell 注入。
 - 远程关机命令会由目标 Linux 的 shell 执行；请只填写可信命令，并使用最小权限的 SSH 用户。
 - 密码认证密码保存在 `/etc/config/wolhub`（权限 `600`），不会通过 RPC 返回给浏览器；但配置备份 / 固件快照仍可能包含明文密码，建议优先使用密钥。
@@ -208,10 +203,6 @@ APK_BIN=/path/to/apk python3 scripts/build-apk.py
 apk verify --allow-untrusted dist/luci-app-wolhub-1.0.2-r8.apk
 ```
 
-本仓库中的预览由真实 `overview-r4.js` + mock rpcd 数据渲染，便于快速检查布局和交互。后端已在 ucode / BusyBox 环境下做过语法检查和模拟 UCI 的功能测试；魔术包字节和 UDP 发送已验证为 102 字节的标准格式。
-
-> 当前验证覆盖脚本语法、模拟 UCI CRUD、魔术包抓包和浏览器渲染，未在真实路由器硬件上执行最终的网卡唤醒。实际能否唤醒还取决于目标设备的 BIOS / 网卡 / 交换机配置；建议安装后先用一台设备完成手动唤醒测试，再启用定时任务。
-
 ## 许可证
 
-MIT。详见 [LICENSE](LICENSE)。
+MIT [LICENSE](LICENSE)。
